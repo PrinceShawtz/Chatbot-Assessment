@@ -1,0 +1,20 @@
+{
+  "name": "interviewbot-node",
+  "version": "1.0.0",
+  "description": "InterviewBot evaluation pipeline (NLU + LLM) in Node.js",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "start:json": "node src/main.js --json"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "openai": "^4.67.3",
+    "sentiment": "^5.0.2",
+    "zod": "^3.23.8"
+  }
+}

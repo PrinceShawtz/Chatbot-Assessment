@@ -1,0 +1,42 @@
+%% InterviewBot — post-screening evaluation workflow (Mermaid)
+%% Render in GitHub README or paste into mermaid.live
+
+flowchart LR
+  subgraph ingest["Ingest (authenticated)"]
+    CV[CV text]
+    JD[Job description]
+    Q[Five questions]
+    A[Five answers]
+  end
+
+  subgraph nlu["NLU layer (regional worker)"]
+    VADER[VADER sentiment]
+    KW[JD keyword overlap]
+    NER[Optional spaCy NER]
+    FEAT[PerAnswerNLUFeatures]
+    VADER --> FEAT
+    KW --> FEAT
+    NER --> FEAT
+  end
+
+  subgraph llm["LLM layer (same residency)"]
+    PROMPT[Structured JSON prompt]
+    GEN[Model generates profile + role fit]
+    PROMPT --> GEN
+  end
+
+  subgraph out["Output"]
+    REP[InterviewReportPayload]
+    PDF[Report / ATS UI]
+    REP --> PDF
+  end
+
+  CV --> PROMPT
+  JD --> KW
+  JD --> PROMPT
+  Q --> PROMPT
+  A --> VADER
+  A --> KW
+  A --> NER
+  FEAT --> PROMPT
+  GEN --> REP
